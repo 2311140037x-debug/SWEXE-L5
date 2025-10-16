@@ -8,9 +8,14 @@ class UsersController < ApplicationController
   end
   
   def create
-    User.create(uid: params[:user][:uid],pass: params[:user][:pass])
-    redirect_to root_path
+    @user = User.new(uid: params[:user][:uid], password: params[:user][:pass])
+    if @user.save
+      redirect_to root_path, notice: "ユーザー登録が完了しました"
+    else
+      render :new
+    end
   end
+
   
   def destroy
     User.find(params[:id]).destroy
