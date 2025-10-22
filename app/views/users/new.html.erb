@@ -3,7 +3,10 @@
   <%= f.text_field :uid %><br>
 
   <%= f.label :password, "パスワード" %>
-  <%= f.password_field :password %><br>
+  <%= f.text_field :password %>
+  <%= f.label :password_confirmation, 'パスワード（確認）' %>
+  <%= f.text_field :password %>
+  <%= f.password_field :password_confirmation %><br>
 
   <%= f.submit "登録" %>
 <% end %>

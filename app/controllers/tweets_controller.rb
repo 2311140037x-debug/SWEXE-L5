@@ -8,13 +8,24 @@ class TweetsController < ApplicationController
   end
   
   def create
-    Tweet.create(message: params[:tweet][:message], user_id: 1)
-    redirect_to tweets_path
+    if current_user
+      @tweet = Tweet.new(message: params[:tweet][:message], user: current_user)
+      if @tweet.save
+        redirect_to tweets_path, notice: 'ツイートを投稿しました'
+      else
+        render :new
+      end
+    else
+      redirect_to top_login_path, alert: 'ログインしてください'
+
+    end
+    
+    
   end
   
   def destroy
-    Tweet.find(params[:id]).destroy
-    redirect_to tweets_path
+    tweet = Tweet.find(params[:id])
+    tweet.destroy
+    redirect_to tweets_path, notice: 'ツイートを削除しました'
   end
-
 end

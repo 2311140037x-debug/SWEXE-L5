@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_16_063935) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_16_070235) do
   create_table "likes", force: :cascade do |t|
     t.integer "user_id"
     t.integer "tweet_id"
@@ -27,10 +27,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_16_063935) do
 
   create_table "users", force: :cascade do |t|
     t.string "uid"
-    t.string "pass"
-    t.integer "age"
+    t.string "password_digest"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "password_digest"
   end
 end

@@ -5,7 +5,7 @@ class TopController < ApplicationController
 
   def login
     user = User.find_by(uid: params[:uid])
-    if user&.authenticate(params[:pass])
+    if user and user.authenticate(params[:pass])
       session[:login_uid] = user.uid
       redirect_to tweets_path
     else
